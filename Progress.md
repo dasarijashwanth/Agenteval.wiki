@@ -15,3 +15,8 @@
 - Built `evals/failure_demos.py`: 6 scenarios (missing doc, conflicting policy, model timeout, duplicate intake, human takeover, requeue), all passing against the live server.
 - Results: 10/10 tests pass, 40/40 golden routing matches, live API eval action_accuracy 1.0 with 0 misses.
 - One label change: golden ticket T-1005 moved from expected `answered` to `handoff`, because account-specific charge disputes require billing records the KB cannot confirm. The label now matches the automation policy.
+
+## 2026-10-20 - Day 2 pushed
+
+- Day 2 pushed to GitHub main via the web UI (GitHub App write access was returning 403; API reads unaffected). Commits 316c5aa, 64b1662, dddaa08, 887e365.
+- All 10 tests pass locally; golden set v2 and failure demos are live in the repo.
