@@ -15,11 +15,12 @@ Week 3 plan for AgentEval, paired with the helpdesk agent it evaluates.
 - `evals/failure_demos.py`: 6 failure scenarios against the live server, all passing.
 - Regression gate concept in place: golden routing compared before and after changes.
 
-## Day 3 (next)
+## Day 3 (done 2026-10-21)
 
-- Golden set toward 100 tickets, human-reviewed labels.
-- Separate development and held-out scenario families.
-- Retrieval recall@5 on held-out cases.
+- Golden set v3: 100 tickets, human-reviewed labels, hard cases at 13 of 100.
+- Retrieval recall@5 measured on the golden set: mean 1.0000 over 81 evidence-bearing tickets.
+- Threshold operating-point sweep (`evals/threshold_sweep.py`): plateau through 0.94, cliff at 0.97.
+- Still open from the original sketch: separate development and held-out scenario families, with recall reported on the held-out family.
 
 ## Day 4 (next)
 
