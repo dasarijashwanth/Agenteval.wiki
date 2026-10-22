@@ -1,13 +1,13 @@
 # Roadmap
 
-Week 3 plan for AgentEval, paired with the helpdesk agent it evaluates.
+Week 3 plan for AgentEval, an eval and cost harness for LLM agents.
 
 ## Day 1 (done 2026-10-19)
 
 - `eval.py` CLI with FakeAgent and HttpAgent.
 - `metrics.py`: token F1, action accuracy, latency p50/p99, mock cost model.
 - Golden set v1: 5 tickets. Baseline: FakeAgent action_accuracy 1.0, mean F1 0.337.
-- Wired to the live helpdesk API: action_accuracy 1.0.
+- Wired to a live agent API: action_accuracy 1.0.
 
 ## Day 2 (done 2026-10-19)
 
@@ -30,7 +30,15 @@ Week 3 plan for AgentEval, paired with the helpdesk agent it evaluates.
 - 25/25 tests passing.
 - Still open from the original sketch: the model-as-grader experiment.
 
-## Day 5 (next)
+## Day 5 (done 2026-10-22)
 
-- Final eval report with counts and percentages, baselines included.
-- README with the full methodology.
+- Final README: full methodology with counts and percentages, baselines included.
+- Automation policy section: the gate as a deployment rule, what it proves and does not prove, the mock-agent caveat, and the human review points (audits, below-gate decisions, handoffs, escalations).
+- Demo story: baseline scorecard, threshold sweep, and the gate accepting or rejecting build configurations at three settings.
+- 25/25 tests passing. Week 3 complete.
+
+## Possible future work (unscheduled)
+
+- Held-out golden set split, with gate numbers reported on unseen cases.
+- Model-as-grader quality score alongside token F1.
+- Gate runs against a live agent build as part of a release checklist.
