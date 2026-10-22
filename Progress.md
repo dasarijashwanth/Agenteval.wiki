@@ -5,7 +5,7 @@
 - Built `eval.py` CLI (FakeAgent mock + HttpAgent for live APIs).
 - Built `metrics.py`: token F1, action accuracy, mock pricing, latency p50/p99, cost per ticket.
 - Golden set v1: 5 tickets. FakeAgent baseline: action_accuracy 1.0, mean F1 0.337, cost per ticket $0.000013.
-- Verified the wired flow: HttpAgent scored the live helpdesk API, action_accuracy 1.0 including the handoff case, mean F1 0.212, latency p50 0.0024s.
+- Verified the wired flow: HttpAgent scored a live agent API, action_accuracy 1.0 including the handoff case, mean F1 0.212, latency p50 0.0024s.
 - 10 tests passing. Pushed to GitHub (commit b5cbd92a).
 
 ## 2026-10-19 - Day 2
@@ -36,3 +36,10 @@
 - Cost-aware routing (`evals/cost_routing.py`, results in `evals/cost_routing_results.json` / `.md`): outcomes priced in dollars (spot audit $0.30, reviewer decision $1.20, handoff $4.80, escalation $8.00, wrong auto-accept penalty $6.00, plus measured inference cost). Chosen gate 0.35, the cheapest whose accepted work clears the quality floor (mean accepted F1 at or above 0.45), at an expected $2.7340 per ticket. Gate 0.30 just misses the floor at F1 0.4444.
 - Reviewer effort (`evals/reviewer_effort.py`, results in `evals/reviewer_effort_results.json` / `.md`): at gate 0.35, 429 human minutes per 100 tickets (42 auto-accepted audits, 12 reviewer decisions, 38 handoffs, 8 escalations) against a fully manual baseline of 800 minutes: 46.4 percent saved. Estimates under the stated minute assumptions, not a time study.
 - Results: 25/25 tests pass (18 prior + 7 new Day 4 tests). Generate everything with `python evals/run_day4.py`.
+
+## 2026-10-22 - Day 5
+
+- Final README written: full overview, features, architecture, setup, usage, and eval results, plus two new sections.
+- Automation policy written out explicitly: the acceptance gate is a deployment rule (a build ships only if its accepted work clears the mean-F1 0.45 quality floor at the cost-chosen gate, currently 0.35 at $2.7340 per case); what the gate proves (reproducible regression evidence on the 100 labeled cases) and what it does not (no generalization guarantee, no calibration claim, single development set with no held-out split); the honest mock-agent caveat (the mock never misroutes, so accepted action accuracy is 1.0000 at every gate and the gate trades answer quality, not routing errors); and where humans stay in the loop (spot audits of accepted answers, reviewer decisions on below-gate answers, handoffs and escalations always human, human ownership of labels and the floor).
+- Demo story added: run `python eval.py` for the baseline scorecard, read the threshold sweep cliff at 0.97, then apply the gate at three settings (open gate rejected under the floor, 0.35 chosen, 0.80 shipping almost nothing) and check the reviewer-effort bill.
+- Results: 25/25 tests pass. Week 3 complete.
